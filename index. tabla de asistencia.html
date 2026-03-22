@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia</title>
+    <link rel="stylesheet" href="tabla.css">
+</head>
+<body>
+
+    <nav class="franja-blanca-total">
+        <div class="contenedor-interno">
+            <button class="btn-compacto" id="btnMenu">
+                ORGANIZAR ▾
+            </button>
+            
+            <div class="opciones-horizontales" id="opciones">
+                <span class="etiqueta">ORDENAR POR:</span>
+                <a href="#" onclick="ordenar('empleado')">👤 Empleado</a>
+                <a href="#" onclick="ordenar('cedula')">🆔 Cédula</a>
+                <a href="#" onclick="ordenar('cargo')">💼 Cargo</a>
+                <a href="#" onclick="ordenar('fecha')">📅 Fecha</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="seccion-principal">
+        <div class="panel-cian">
+            <table class="tabla-asistencia">
+                <thead>
+                    <tr class="cabecera-blanca">
+                        <th>Empleado</th>
+                        <th>Cédula</th>
+                        <th>Cargo</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const btn = document.getElementById('btnMenu');
+        const opciones = document.getElementById('opciones');
+
+        btn.addEventListener('click', () => {
+            // Muestra u oculta las opciones dentro de la barra
+            opciones.classList.toggle('activo');
+        });
+
+        function ordenar(criterio) {
+            console.log("Criterio: " + criterio);
+            // Aquí iría tu lógica para mover las filas
+        }
+    </script>
+</body>
+</html>

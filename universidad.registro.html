@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Personal - Universidad</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <div class="lado-gris">
+            <img src="logo-universidad.png" alt="Logo Universidad" class="logo-universidad">
+            <h2 class="titulo-registro">Registro de Personal</h2>
+            
+            <button type="button" class="btn-config" onclick="abrirConfiguracion()">
+                ⚙️ Configurar PIN
+            </button>
+        </div>
+
+        <div class="lado-azul-registro">
+            <form id="formRegistro">
+                <input type="text" id="nombres" placeholder="Nombres">
+                <input type="text" id="apellidos" placeholder="Apellidos">
+                <input type="number" id="cedula" placeholder="Cédula de Identidad">
+                
+                <select id="cargo" onchange="vigilarCargo()">
+                    <option value="" disabled selected>Seleccione su Cargo</option>
+                    <option value="obrero">Obrero</option>
+                    <option value="docente">Docente</option>
+                    <option value="administrativo">Administrativo</option>
+                    <option value="encargado">Encargado (Requiere PIN)</option>
+                </select>
+
+                <input type="password" id="pin_seguridad" placeholder="PIN de Seguridad">
+
+                <input type="number" id="telefono" placeholder="Número de Teléfono">
+                <input type="email" id="correo" placeholder="Correo Electrónico">
+                <input type="password" id="password" placeholder="Crear Contraseña">
+                <input type="password" id="confirm_password" placeholder="Confirmar Contraseña">
+                
+                <button type="submit" class="btn-guardar">GUARDAR REGISTRO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalMaestro" class="overlay-error">
+        <div class="comunicado-box">
+            <div class="icono-error-foto">
+                <span class="signo-rojo">!</span>
+            </div>
+            
+            <h3 id="tituloModal">¡Atención!</h3>
+            <p id="mensajeTexto"></p>
+
+            <input type="password" id="inputSeguridadModal" class="input-modal-final" style="display: none;">
+
+            <button type="button" id="btnModalPrincipal" class="btn-cian-foto">ENTENDIDO</button>
+            <button type="button" id="btnModalCancelar" class="btn-cancelar-suave" style="display: none;" onclick="cerrarModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuración inicial
+        const LLAVE_MAESTRA = "ADMIN123"; 
+        let PIN_ACTUAL = localStorage.getItem('pinUni') || "2026";
+        
+        const modal = document.getElementById('modalMaestro');
+        const titulo = document.getElementById('tituloModal');
+        const texto = document.getElementById('mensajeTexto');
+        const btnAccion = document.getElementById('btnModalPrincipal');
+        const inputMod = document.getElementById('inputSeguridadModal');
+        const btnCan = document.getElementById('btnModalCancelar');
+
+        // Función para mostrar los avisos con el estilo de tu foto
+        function lanzarAviso(mnsj, callback = null) {
+            inputMod.style.display = "none";
+            btnCan.style.display = "none";
+            texto.innerText = mnsj;
+            btnAccion.innerText = "ENTENDIDO";
+            btnAccion.onclick = callback || cerrarModal;
+            modal.style.display = "flex";
+        }
+
+        function cerrarModal() {
+            modal.style.display = "none";
+        }
+
+        // Sistema de configuración del PIN con tu estilo
+        function abrirConfiguracion() {
+            titulo.innerText = "Seguridad";
+            texto.innerText = "Ingrese la Llave Maestra para continuar:";
+            inputMod.style.display = "block";
+            inputMod.value = "";
+            inputMod.placeholder = "Llave Maestra";
+            btnCan.style.display = "block";
+            btnAccion.innerText = "VERIFICAR";
+
+            btnAccion.onclick = function() {
+                if (inputMod.value === LLAVE_MAESTRA) {
+                    texto.innerText = "Ingrese el nuevo PIN de Encargado:";
+                    inputMod.value = "";
+                    inputMod.placeholder = "Nuevo PIN";
+                    btnAccion.innerText = "GUARDAR PIN";
+                    btnAccion.onclick = function() {
+                        if(inputMod.value.trim() !== "") {
+                            PIN_ACTUAL = inputMod.value;
+                            localStorage.setItem('pinUni', PIN_ACTUAL);
+                            lanzarAviso("El PIN ha sido actualizado exitosamente.");
+                        }
+                    };
+                } else {
+                    lanzarAviso("La Llave Maestra es incorrecta. Acceso denegado.");
+                }
+            };
+            modal.style.display = "flex";
+        }
+
+        // Muestra u oculta el campo de PIN según el cargo
+        function vigilarCargo() {
+            const cargo = document.getElementById('cargo').value;
+            document.getElementById('pin_seguridad').style.display = (cargo === 'encargado') ? 'block' : 'none';
+        }
+
+        // Lógica de validación al enviar el formulario
+        document.getElementById('formRegistro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const campos = ['nombres', 'apellidos', 'cedula', 'cargo', 'telefono', 'correo', 'password', 'confirm_password'];
+            const p1 = document.getElementById('password').value;
+            const p2 = document.getElementById('confirm_password').value;
+
+            // 1. Validar campos vacíos
+            for (let id of campos) {
+                if (document.getElementById(id).value.trim() === "") {
+                    lanzarAviso("Por favor, llene todos los campos requeridos para continuar.");
+                    return;
+                }
+            }
+
+            // 2. Validar que las contraseñas coincidan
+            if (p1 !== p2) {
+                lanzarAviso("Las contraseñas no coinciden. Verifique e intente de nuevo.");
+                return;
+            }
+
+            // 3. Validar PIN si el cargo es Encargado
+            if (document.getElementById('cargo').value === 'encargado' && document.getElementById('pin_seguridad').value !== PIN_ACTUAL) {
+                lanzarAviso("El PIN de seguridad es incorrecto.");
+                return;
+            }
+
+            alert("✅ Registro guardado exitosamente.");
+            this.reset();
+            document.getElementById('pin_seguridad').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

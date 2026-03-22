@@ -1,0 +1,170 @@
+/* Configuración base */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0040ff; /* Fondo azul intenso */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* La tarjeta principal */
+.card-container {
+    display: flex;
+    width: 800px;
+    height: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Panel Izquierdo (Oscuro) */
+.panel-left {
+    flex: 1;
+    background-color: #0d263d; /* Azul noche profundo */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo-box img {
+    width: 70px;
+    filter: brightness(0) invert(1);
+    margin-bottom: 10px;
+}
+
+.panel-left h1 {
+    font-size: 1.6rem;
+    margin: 10px 0;
+}
+
+/* Panel Derecho (Cian/Brillante) */
+.panel-right {
+    flex: 1.2;
+    background-color: #00d4ff; /* El cian de tu imagen */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 50px;
+}
+
+/* Campos de entrada estilo "píldora" */
+.input-group {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px; /* Bordes muy curvos */
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    background-color: white;
+}
+
+/* Botón de acción */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background-color: #0d263d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-login:hover {
+    background-color: #1a4a75;
+}
+
+/* Enlaces inferiores */
+.footer-links {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer-links a {
+    color: #0d263d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-links hr {
+    border: 0.5px solid rgba(13, 38, 61, 0.2);
+    margin: 15px 0;
+}
+/* Fondo oscuro detrás del mensaje */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Caja del mensaje */
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Icono de exclamación rojo */
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #e74c3c;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    color: #e74c3c;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.modal-content h2 {
+    color: #e74c3c;
+    margin: 0 0 10px 0;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Botón Entendido (Cian) */
+.btn-entendido {
+    background: linear-gradient(to right, #00d4ff, #00b8e6);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}

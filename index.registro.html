@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Personal - Universidad</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+
+<body>
+
+    <div class="flecha-navegacion izq">&lt;</div>
+    <div class="flecha-navegacion der">&gt;</div>
+
+    <div class="contenedor">
+        <div class="lado-gris">
+            <img src="logo-universidad.png" alt="Logo Universidad" class="logo-universidad">
+            <h2 class="titulo-registro">Registro de Personal</h2>
+        </div>
+
+        <div class="lado-azul-registro">
+            <form id="formRegistro">
+                <input type="text" id="nombres" placeholder="Nombres">
+                <input type="text" id="apellidos" placeholder="Apellidos">
+                <input type="number" id="cedula" placeholder="Cédula de Identidad">
+
+                <select id="cargo">
+                    <option value="" disabled selected>Seleccione su Cargo</option>
+                    <option value="obrero">Obrero</option>
+                    <option value="docente">Docente</option>
+                    <option value="administrativo">Administrativo</option>
+                </select>
+
+                <input type="number" id="telefono" placeholder="Número de Teléfono">
+                <input type="email" id="correo" placeholder="Correo Electrónico">
+
+                <input type="password" id="password" placeholder="Crear Contraseña">
+                <input type="password" id="confirm_password" placeholder="Confirmar Contraseña">
+
+                <button type="submit" class="btn-guardar">GUARDAR REGISTRO</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="puntos-inferiores">
+        <span></span>
+        <span class="activo"></span>
+        <span></span>
+    </div>
+
+    <div id="modalError" class="overlay-error">
+        <div class="comunicado-box">
+            <div class="icono-serio">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 8V12M12 16H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                        stroke="#d93025" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3 class="titulo-rojo">¡Atención!</h3>
+            <p id="mensajeTexto">Por favor, llene todos los campos requeridos para continuar.</p>
+            <button type="button" class="btn-entendido" onclick="cerrarError()">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modalError');
+        const txt = document.getElementById('mensajeTexto');
+
+        function mostrarError(mensaje) {
+            txt.innerText = mensaje;
+            modal.style.display = 'flex';
+        }
+
+        function cerrarError() {
+            modal.style.display = 'none';
+        }
+
+        document.getElementById('formRegistro').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Obtener valores
+            const datos = {
+                nombres: document.getElementById('nombres').value.trim(),
+                apellidos: document.getElementById('apellidos').value.trim(),
+                cedula: document.getElementById('cedula').value.trim(),
+                cargo: document.getElementById('cargo').value,
+                telefono: document.getElementById('telefono').value.trim(),
+                correo: document.getElementById('correo').value.trim(),
+                password: document.getElementById('password').value.trim(),
+                confirm_password: document.getElementById('confirm_password').value.trim()
+            };
+
+            // Validar campos vacíos
+            for (let key in datos) {
+                if (datos[key] === "") {
+                    mostrarError("Por favor, llene todos los campos requeridos para continuar.");
+                    return;
+                }
+            }
+
+            // Validar que las contraseñas coincidan
+            if (datos.password !== datos.confirm_password) {
+                mostrarError("Las contraseñas no coinciden. Verifique e intente de nuevo.");
+                return;
+            }
+
+            // Validar formato de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(datos.correo)) {
+                mostrarError("Por favor, ingrese un correo electrónico válido.");
+                return;
+            }
+
+            // Validar teléfono (solo números)
+            if (isNaN(datos.telefono)) {
+                mostrarError("El teléfono debe contener solo números.");
+                return;
+            }
+
+            // Enviar a PHP
+            fetch('guardar_registro.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(datos)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        mostrarError("✅ Registro completado exitosamente.");
+                        document.getElementById('formRegistro').reset();
+                    } else {
+                        mostrarError("Error: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    mostrarError("Error al conectar con el servidor");
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Sistema</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="card-container">
+        <div class="panel-left">
+            <div class="logo-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/295/295128.png" alt="Logo">
+                <p>Logo Universidad</p>
+            </div>
+            <h1>Acceso al Personal</h1>
+            <span>Bienvenido de nuevo</span>
+        </div>
+
+        <div class="panel-right">
+            <form id="loginForm" action="/login" method="POST">
+
+                <div class="input-group">
+                    <input type="text" id="usuario" name="usuario" placeholder="Usuario">
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Contraseña">
+                </div>
+
+                <button type="submit" class="btn-login">Acceder</button>
+
+                <div class="footer-links">
+                    <a href="/recuperar-password">¿Olvidaste tu contraseña?</a>
+                    <hr>
+                    <p>
+                        <span>¿No tienes una cuenta? </span>
+                        <a href=" index.registro.html">Regístrate aquí</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalAlerta" class="modal-overlay">
+        <div class="modal-content">
+            <div class="icon-circle">!</div>
+            <h2>¡Atención!</h2>
+            <p>Por favor, llene todos los campos requeridos para continuar.</p>
+            <button type="button" onclick="cerrarModal()" class="btn-entendido">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const modal = document.getElementById('modalAlerta');
+
+        form.addEventListener('submit', function (event) {
+            const userField = document.getElementById('usuario').value.trim();
+            const passField = document.getElementById('password').value.trim();
+
+            if (userField === "" || passField === "") {
+                event.preventDefault();
+                modal.style.display = 'flex';
+            }
+        });
+
+        function cerrarModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>

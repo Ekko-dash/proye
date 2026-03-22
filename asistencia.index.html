@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Asistencia | Juan Diego</title>
+    <link rel="stylesheet" href="asistencia.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="lado-gris">
+            <h3 style="text-align: center; color: #0033ff; margin-bottom: 15px;">Asistencia por Hora</h3>
+            <div style="overflow-y: auto; max-height: 400px;" id="contenedor-asistencias">
+                <table id="tablaAsistencia" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="color: #888; font-size: 11px; text-align: left;">
+                            <th>FOTO</th>
+                            <th>PERSONAL</th>
+                            <th>HORA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-asistencias">
+                        <!-- Las asistencias se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lado-azul-registro">
+            <h2>Asistencia Personal</h2>
+            <p class="subtitulo">Registro de Entrada Diaria</p>
+            <input type="text" id="nombre" placeholder="Nombre">
+            <input type="text" id="apellido" placeholder="Apellido">
+            <input type="number" id="cedula" placeholder="Número de Cédula">
+            <select id="cargo">
+                <option value="" disabled selected>Seleccione Cargo</option>
+                <option value="Docente">Docente</option>
+                <option value="Administrativo">Administrativo</option>
+                <option value="Obrero">Obrero</option>
+            </select>
+            <input type="password" id="password" placeholder="Contraseña de Acceso">
+            <div class="contenedor-foto">
+                <label for="fotoInput" class="btn-foto-universidad" id="labelFoto">ADJUNTAR FOTO DE
+                    IDENTIFICACIÓN</label>
+                <input type="file" id="fotoInput" accept="image/*" style="display: none;" onchange="validarFoto()">
+                <p id="nombreArchivo"
+                    style="color: #00003d; font-size: 10px; text-align: center; margin-top: -10px; margin-bottom: 10px; font-weight: bold;">
+                </p>
+            </div>
+            <button class="btn-guardar" onclick="agregarRegistro()">REGISTRAR ENTRADA</button>
+        </div>
+    </div>
+
+    <div id="modalError" class="overlay-error">
+        <div class="comunicado-box">
+            <div class="icono-alerta">
+                <div class="barra"></div>
+                <div class="punto"></div>
+            </div>
+            <h3 class="titulo-atencion">¡Atención!</h3>
+            <p class="mensaje-texto" id="mensajeModal">Por favor, llene todos los campos requeridos para continuar.</p>
+            <button class="btn-entendido" onclick="cerrarError()">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <script>
+        // Cargar asistencias al abrir la página
+        window.onload = function () {
+            cargarAsistencias();
+        };
+
+        function cargarAsistencias() {
+            fetch('/C/obtener_asistencias.php')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.getElementById('cuerpo-asistencias');
+                    tbody.innerHTML = '';
+
+                    data.forEach(asistencia => {
+                        const fila = tbody.insertRow();
+                        const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+
+                        fila.innerHTML = `
+                        <td><img src="${asistencia.Foto}" class="miniatura-asistencia" style="width:45px; height:45px; border-radius:50%; object-fit:cover;"></td>
+                        <td><b>${asistencia.Nombre} ${asistencia.Apellido}</b><br>${asistencia.Cargo}</td>
+                        <td><span style="background:#e67e22; color:white; padding:3px 8px; border-radius:10px;">${horaActual}</span></td>
+                    `;
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function mostrarError(msj) {
+            document.getElementById('mensajeModal').innerText = msj;
+            document.getElementById('modalError').style.display = 'flex';
+        }
+
+        function cerrarError() {
+            document.getElementById('modalError').style.display = 'none';
+        }
+
+        function validarFoto() {
+            const input = document.getElementById('fotoInput');
+            if (input.files.length > 0) {
+                document.getElementById('labelFoto').innerText = "✅ FOTO SELECCIONADA";
+                document.getElementById('nombreArchivo').innerText = "Archivo: " + input.files[0].name;
+            }
+        }
+
+        function agregarRegistro() {
+            const campos = ['nombre', 'apellido', 'cedula', 'cargo', 'password'];
+            const vacio = campos.some(id => !document.getElementById(id).value) || document.getElementById('fotoInput').files.length === 0;
+
+            if (vacio) {
+                mostrarError("Por favor, llene todos los campos requeridos para continuar.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const fotoBase64 = e.target.result;
+
+                const datos = {
+                    nombre: document.getElementById('nombre').value.toUpperCase(),
+                    apellido: document.getElementById('apellido').value.toUpperCase(),
+                    cedula: document.getElementById('cedula').value,
+                    cargo: document.getElementById('cargo').value,
+                    password: document.getElementById('password').value,
+                    foto: fotoBase64
+                };
+
+                // Enviar a PHP para guardar en BD
+                fetch('guardar_asistencia.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(datos)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Actualizar la tabla visual
+                            const tabla = document.getElementById('cuerpo-asistencias');
+                            const fila = tabla.insertRow();
+                            const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+
+                            fila.innerHTML = `
+                            <td><img src="${fotoBase64}" class="miniatura-asistencia" style="width:45px; height:45px; border-radius:50%; object-fit:cover;"></td>
+                            <td><b>${datos.nombre} ${datos.apellido}</b><br>${datos.cargo}</td>
+                            <td><span style="background:#e67e22; color:white; padding:3px 8px; border-radius:10px;">${hora}</span></td>
+                        `;
+
+                            // Limpiar formulario
+                            document.getElementById('nombre').value = '';
+                            document.getElementById('apellido').value = '';
+                            document.getElementById('cedula').value = '';
+                            document.getElementById('cargo').value = '';
+                            document.getElementById('password').value = '';
+                            document.getElementById('fotoInput').value = '';
+                            document.getElementById('labelFoto').innerText = 'ADJUNTAR FOTO DE IDENTIFICACIÓN';
+                            document.getElementById('nombreArchivo').innerText = '';
+
+                            mostrarError("✅ Asistencia registrada correctamente");
+                        } else {
+                            mostrarError("Error: " + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        mostrarError("Error al conectar con el servidor");
+                    });
+            };
+
+            reader.readAsDataURL(document.getElementById('fotoInput').files[0]);
+        }
+    </script>
+</body>
+
+</html>

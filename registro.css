@@ -1,0 +1,197 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Tu color de fondo original */
+    background: linear-gradient(180deg, #0033ff 0%, #00003d 100%);
+    overflow: hidden;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.contenedor {
+    width: 90%;
+    max-width: 850px;
+    display: flex;
+    background-color: white;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* Lado Izquierdo (Gris) */
+.lado-gris {
+    width: 40%;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    border-right: 1px solid #eee;
+}
+
+.logo-universidad {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.titulo-registro {
+    color: #333;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Lado Derecho (Azul/Cian) */
+.lado-azul-registro {
+    width: 60%;
+    /* Tu degradado original del formulario */
+    background: linear-gradient(135deg, #00a9f2 0%, #00e2e0 100%);
+    padding: 45px;
+}
+
+/* --- INPUTS Y FORMULARIO --- */
+input, select {
+    width: 100%;
+    padding: 13px 20px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+#pin_seguridad {
+    display: none; /* Se activa por JS */
+    border: 2px solid #ffcc00;
+    background-color: #fffdec;
+}
+
+.btn-guardar {
+    width: 100%;
+    padding: 16px;
+    background-color: #00003d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.btn-guardar:hover {
+    background-color: #000066;
+}
+
+.btn-config {
+    margin-top: 20px;
+    background-color: #eee;
+    color: #666;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* --- MODAL (AVISO) - TAL CUAL TU IMAGEN --- */
+.overlay-error {
+    display: none; /* Controlado por JS */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.comunicado-box {
+    background: white;
+    padding: 45px 40px;
+    border-radius: 50px; /* Bordes muy redondeados como en la foto */
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* El Icono Circular: Fondo blanco, borde rojo, signo rojo */
+.icono-error-foto {
+    width: 85px;
+    height: 85px;
+    border: 3px solid #d93025; /* Borde rojo fino */
+    background-color: white;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signo-rojo {
+    color: #d93025;
+    font-size: 55px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+#tituloModal {
+    color: #d93025;
+    font-size: 30px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.comunicado-box p {
+    color: #555;
+    font-size: 17px;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+/* El botón azul cian vibrante de la captura */
+.btn-cian-foto {
+    background-color: #00c6f1; 
+    color: white;
+    border: none;
+    padding: 18px 0;
+    width: 100%;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(0, 198, 241, 0.3);
+}
+
+/* Estilos para el input de PIN dentro del modal */
+.input-modal-final {
+    border: 1px solid #ddd !important;
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+}
+
+.btn-cancelar-suave {
+    background: none;
+    border: none;
+    color: #aaa;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+}

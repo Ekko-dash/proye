@@ -1,0 +1,120 @@
+/* --- ESTILOS GENERALES | JUAN DIEGO --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0033ff 0%, #00003d 100%);
+    padding: 20px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.lado-gris { width: 50%; background-color: #f8f9fa; padding: 30px; border-right: 1px solid #eee; }
+.lado-azul-registro { width: 50%; background: linear-gradient(135deg, #00a9f2 0%, #00e2e0 100%); padding: 45px; }
+
+h2 { color: white; text-align: center; margin-bottom: 5px; }
+.subtitulo { color: white; text-align: center; margin-bottom: 25px; font-size: 13px; opacity: 0.9; }
+
+input, select {
+    width: 100%;
+    padding: 13px 20px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.1);
+    outline: none;
+}
+
+.btn-foto-universidad {
+    display: block; width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #0055ff 0%, #0033aa 100%);
+    color: white; text-align: center; border-radius: 30px;
+    font-weight: bold; cursor: pointer; margin-bottom: 15px;
+    border: 2px solid rgba(255,255,255,0.3); font-size: 12px;
+}
+
+.btn-guardar {
+    width: 100%; padding: 16px; background-color: #00003d;
+    color: white; border: none; border-radius: 30px;
+    font-weight: bold; cursor: pointer;
+}
+
+/* --- MODAL: TAL CUAL LA IMAGEN --- */
+.overlay-error {
+    display: none; position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px);
+    z-index: 9999; justify-content: center; align-items: center;
+}
+
+.comunicado-box {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 65px; /* Bordes súper redondeados */
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Icono: Círculo rojo con ! (estilo fino de la imagen) */
+.icono-alerta {
+    width: 85px; height: 85px;
+    margin: 0 auto 20px auto;
+    border: 5px solid #bd322c; /* Color rojo oscuro de la captura */
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+}
+
+.icono-alerta .barra {
+    width: 6px; height: 30px;
+    background-color: #bd322c;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+.icono-alerta .punto {
+    width: 7px; height: 7px;
+    background-color: #bd322c;
+    border-radius: 50%;
+}
+
+.titulo-atencion {
+    color: #bd322c;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.mensaje-texto {
+    color: #555; font-size: 19px;
+    line-height: 1.4; margin-bottom: 35px;
+}
+
+/* Botón Entendido: Degradado cian exacto */
+.btn-entendido {
+    width: 100%; max-width: 280px; padding: 18px;
+    background: linear-gradient(to right, #00cdf2 0%, #0084f1 100%);
+    color: white; border: none; border-radius: 50px;
+    font-weight: bold; font-size: 18px; cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* --- TABLA --- */
+.miniatura-asistencia { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #00a9f2; }
